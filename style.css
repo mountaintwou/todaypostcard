@@ -1,0 +1,615 @@
+@font-face {
+  font-family: "MyCustomFont";
+  src: url("fonts/MyFont-Medium.otf") format("opentype");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MyCustomFont";
+  src: url("fonts/MyFont-Bold.otf") format("opentype");
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-main: "MyCustomFont", "Pretendard", "Malgun Gothic", serif;
+  --card-bg: rgba(255, 252, 246, 0.9);
+  --text-main: #231f1c;
+  --text-sub: #635950;
+  --accent: #3d5a45;
+  --accent-hover: #2d4534;
+  --border: rgba(35, 31, 28, 0.14);
+  --shadow: 0 18px 45px rgba(18, 15, 12, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--text-main);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  line-height: 1.75;
+}
+
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  background-image: url("images/spring-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: -2;
+  transition: background-image 0.45s ease, transform 0.6s ease;
+}
+
+body.bg-spring .bg-layer {
+  background-image: url("images/spring-bg.png");
+}
+
+body.bg-summer .bg-layer {
+  background-image: url("images/summer-bg.png");
+}
+
+body.bg-autumn .bg-layer {
+  background-image: url("images/autumn-bg.png");
+}
+
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 18, 16, 0.35) 0%,
+    rgba(16, 18, 16, 0.52) 100%
+  );
+  backdrop-filter: blur(2px);
+  z-index: -1;
+}
+
+.app-container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 24px 18px 64px;
+}
+
+.top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.brand-btn {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-family: var(--font-main);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-main);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bg-switcher {
+  display: inline-flex;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 3px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.bg-chip {
+  border: none;
+  background: transparent;
+  font-family: var(--font-main);
+  font-size: 1rem;
+  line-height: 1;
+  padding: 7px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--text-sub);
+  transition: all 0.2s ease;
+}
+
+.bg-chip:hover {
+  background: rgba(61, 90, 69, 0.12);
+}
+
+.bg-chip.active {
+  background: var(--accent);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.screen {
+  display: none;
+  animation: fadeUp 0.35s ease;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+button,
+select {
+  font-family: var(--font-main);
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 11px 20px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.primary-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.secondary-btn {
+  background: var(--card-bg);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 18px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.secondary-btn:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.large-btn {
+  padding: 15px 30px;
+  font-size: 1.1rem;
+  border-radius: 14px;
+}
+
+.small-btn {
+  padding: 8px 14px;
+  font-size: 0.88rem;
+  border-radius: 10px;
+}
+
+.intro-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 52px 32px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  margin-top: 24px;
+}
+
+.intro-sub {
+  font-size: 0.95rem;
+  color: var(--text-sub);
+  margin-bottom: 10px;
+}
+
+.intro-title {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 800;
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+
+.intro-desc {
+  color: var(--text-sub);
+  max-width: 540px;
+  margin: 0 auto 32px;
+  font-size: 1rem;
+}
+
+.intro-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.poem-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.poem-count {
+  background: rgba(255, 252, 246, 0.85);
+  color: var(--text-main);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.toolbar-right {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.postcard {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 40px 36px;
+  box-shadow: var(--shadow);
+}
+
+.postcard-header {
+  text-align: center;
+}
+
+.poem-title {
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.poem-author {
+  font-size: 1rem;
+  color: var(--text-sub);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.poem-tags {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-badge {
+  font-size: 0.82rem;
+  background: rgba(61, 90, 69, 0.12);
+  color: var(--accent);
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.postcard-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 26px 0;
+}
+
+.poem-body {
+  font-size: clamp(1rem, 2.4vw, 1.15rem);
+  line-height: 1.95;
+  color: var(--text-main);
+  max-width: 620px;
+  margin: 0 auto;
+  word-break: keep-all;
+}
+
+.board-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px 28px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+
+.board-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+}
+
+.board-sub {
+  color: var(--text-sub);
+  font-size: 0.92rem;
+}
+
+.board-form {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px 28px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.board-form input,
+.board-form select,
+.board-form textarea {
+  width: 100%;
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 14px;
+  outline: none;
+}
+
+.board-form input:focus,
+.board-form select:focus,
+.board-form textarea:focus {
+  border-color: var(--accent);
+}
+
+.board-form textarea {
+  resize: vertical;
+  line-height: 1.65;
+}
+
+.form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.char-count {
+  font-size: 0.85rem;
+  color: var(--text-sub);
+}
+
+.board-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.post-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px 24px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
+}
+
+.post-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.post-author {
+  font-weight: 800;
+  font-size: 0.98rem;
+}
+
+.post-meta {
+  font-size: 0.82rem;
+  color: var(--text-sub);
+}
+
+.post-ref {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(61, 90, 69, 0.12);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.post-content {
+  font-size: 0.98rem;
+  line-height: 1.75;
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.post-actions {
+  margin-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.make-postcard-btn {
+  background: rgba(61, 90, 69, 0.14);
+  color: var(--accent);
+  border: 1px solid rgba(61, 90, 69, 0.28);
+  border-radius: 10px;
+  padding: 7px 13px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.make-postcard-btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.delete-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-sub);
+  font-size: 0.82rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.delete-btn:hover {
+  color: #a32c2c;
+}
+
+/* 엽서 모달 */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 12, 12, 0.68);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 100;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 540px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #fffcf6;
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.modal-header h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.modal-close-btn {
+  border: none;
+  background: transparent;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--text-sub);
+  padding: 4px 8px;
+}
+
+.modal-desc {
+  font-size: 0.88rem;
+  color: var(--text-sub);
+  margin-bottom: 12px;
+}
+
+.modal-bg-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.modal-bg-chip {
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--text-sub);
+}
+
+.modal-bg-chip.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.canvas-wrap {
+  background: #eae4d9;
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+#postcardCanvas {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  display: block;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .postcard {
+    padding: 28px 20px;
+  }
+  .intro-card {
+    padding: 36px 20px;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

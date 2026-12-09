@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오늘의 시 엽서</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-spring">
+  <div class="bg-layer" id="bgLayer"></div>
+  <div class="bg-overlay"></div>
+
+  <div class="app-container">
+    <header class="top-nav">
+      <button class="brand-btn" id="goIntroBtn" type="button">오늘의 시 엽서</button>
+      <div class="nav-actions">
+        <div class="bg-switcher" aria-label="배경화면 선택">
+          <button class="bg-chip active" data-bg="spring" type="button" title="봄 배경">🌸</button>
+          <button class="bg-chip" data-bg="summer" type="button" title="여름 배경">🌿</button>
+          <button class="bg-chip" data-bg="autumn" type="button" title="가을 배경">🍂</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="screen active" id="introScreen">
+      <div class="intro-card">
+        <p class="intro-sub">마음에 닿는 한 편을 건져 올리는 시간</p>
+        <h1 class="intro-title">오늘의 시를 만나보세요</h1>
+        <p class="intro-desc">
+          살짝 건네듯 찾아오는 오늘의 시 한 편을 펼쳐보세요.<br />
+          마음에 머문 구절을 남기고, <br />
+          시와 코멘트를 한 장의 엽서 사진으로 저장할 수 있어요.
+        </p>
+        <div class="intro-buttons">
+          <button class="primary-btn large-btn" id="startDrawBtn" type="button">
+            오늘의 시 펼쳐보기
+          </button>
+          <button class="secondary-btn" id="introBoardBtn" type="button">
+            게시판 둘러보기
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="poemScreen">
+      <div class="poem-toolbar">
+        <span class="poem-count" id="poemPoolInfo">전체 시 불러오는 중...</span>
+        <div class="toolbar-right">
+          <button class="secondary-btn small-btn" id="redrawBtn" type="button">
+            🎲 다른 시 건져보기
+          </button>
+          <button class="primary-btn small-btn" id="writeFromPoemBtn" type="button">
+            이 시에 감상 남기기
+          </button>
+        </div>
+      </div>
+
+      <article class="postcard" id="postcard">
+        <div class="postcard-header">
+          <h2 class="poem-title" id="poemTitle">제목</h2>
+          <p class="poem-author" id="poemAuthor">시인</p>
+          <div class="poem-tags" id="poemTags"></div>
+        </div>
+        <div class="postcard-divider"></div>
+        <div class="poem-body" id="poemBody"></div>
+      </article>
+    </section>
+
+    <section class="screen" id="boardScreen">
+      <div class="board-header">
+        <div>
+          <h2 class="board-title">함께 나누는 시 게시판</h2>
+          <p class="board-sub">글을 남기고, 시와 코멘트를 담은 엽서 사진으로도 저장해보세요.</p>
+        </div>
+        <button class="secondary-btn small-btn" id="backToPoemBtn" type="button">
+          ← 시 엽서로 돌아가기
+        </button>
+      </div>
+
+      <form class="board-form" id="boardForm">
+        <div class="form-row">
+          <input
+            type="text"
+            id="postNickname"
+            placeholder="닉네임 (예: 산책하는 밤)"
+            maxlength="20"
+            required
+          />
+          <select id="postPoemSelect" aria-label="엽서에 담을 시 선택">
+            <option value="">엽서에 시 함께 담기 (선택 안 함)</option>
+          </select>
+        </div>
+        <textarea
+          id="postContent"
+          rows="4"
+          placeholder="오늘 읽은 시의 여운이나 직접 쓴 짧은 글·시를 남겨주세요."
+          maxlength="1000"
+          required
+        ></textarea>
+        <div class="form-footer">
+          <span class="char-count" id="charCount">0 / 1000</span>
+          <button class="primary-btn" type="submit">게시판에 올리기</button>
+        </div>
+      </form>
+
+      <div class="board-list" id="boardList"></div>
+    </section>
+  </div>
+
+  <!-- 엽서 사진 미리보기 & 저장 모달 -->
+  <div class="modal-backdrop" id="postcardModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>나만의 엽서</h3>
+        <button class="modal-close-btn" id="closeModalBtn" type="button" aria-label="닫기">✕</button>
+      </div>
+      <p class="modal-desc">원하는 계절 배경을 고른 뒤, 하나의 사진(PNG)으로 저장하세요.</p>
+      <div class="modal-bg-bar">
+        <button class="modal-bg-chip active" data-modal-bg="spring" type="button">🌸 봄</button>
+        <button class="modal-bg-chip" data-modal-bg="summer" type="button">🌿 여름</button>
+        <button class="modal-bg-chip" data-modal-bg="autumn" type="button">🍂 가을</button>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="postcardCanvas" width="900" height="1200"></canvas>
+      </div>
+      <div class="modal-actions">
+        <button class="secondary-btn" id="cancelModalBtn" type="button">닫기</button>
+        <button class="primary-btn" id="downloadPostcardBtn" type="button">📷 사진으로 저장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="poems1.js"></script>
+  <script src="poems2.js"></script>
+  <script src="poems3.js"></script>
+  <script src="poems4.js"></script>
+  <script src="poems5.js"></script>
+  <script src="poems6.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
